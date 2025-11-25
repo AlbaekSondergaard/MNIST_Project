@@ -1,0 +1,135 @@
+
+Log fra 28-04-2025:
+
+Jeg har lavet en liste der hedder images, som indeholder [Pixelværdi][række][sølje] for hvert billede... 
+Indså lige jeg har lavet ting forket.
+SOm jeg havde lavet det før var at kalde på 784 værdier af gangen. Dette er pixelværdierne til et billede
+Derefter havde jeg lavet en liste med kolonner som er fra 0 til 27
+og til sidst en liste af rækkerne med værdier fra 0 til 27, som opstår 28 gange i træk.
+Dette var hurtigt ret langsommeligt og indså derfra at jeg havde lavet det forkert.
+
+Indså lige jeg havde set det forkert. 
+Rigtig intuition her
+Vi har en liste med images = [[Billedenummer][Række][Søjle]]
+Billedenummer er en liste med tal fra 0 til 10000
+Række fra 0 til 27
+Sølje fra 0 til 27.
+
+For hvert kald er images[[billednr.][række][søjle]] = pixelværdi for det pixel i det billede
+
+Jeg endte med at fikse det lidt efter
+
+Versioner af koden til 3)
+# Not quite right want [[value][row][column]] I have here [[row_values]]
+# Extracting the data for one picture
+# image_data: list[list[int]] = []
+# for _ in range(num_rows):
+#     row = []
+#     for _ in range(num_columns):
+#         val = int.from_bytes(f.read(1))
+#         row.append(val)
+#     print(row)
+#     image_data.append(row)
+# print(image_data)
+
+# WRong interpretation of the exercise see log
+        # images: list[int] = []
+        # for _ in range(num_images):
+        #     # Gets the values from each image 28 * 28 = 784
+        #     pixel_values = f.read(num_rows * num_columns)
+        #     values: list[int] = [v for v in pixel_values]
+
+        #     # Extracting the data for one picture
+        #     image_data: list[list[int]] = []
+            
+        #     # Placeholders for row- and column number
+        #     rows: list[int] = []
+        #     columns: list[int] = []
+            
+        #     row: int = 0 
+        #     while 0 <= row < 28:
+        #         for _ in range(num_rows):
+        #             rows.append(row)
+
+        #         column: int = 0
+        #         while 0 <= column < 28: 
+        #             columns.append(column)
+        #             column += 1
+        #         row += 1
+
+        #     # Collects every information about image
+        #     image_data.append(values)
+        #     image_data.append(rows)
+        #     image_data.append(columns)
+
+        #     images.append(image_data)
+        # print(images[0])
+
+Log 30-04-2025:
+
+lige nu fungerer functionerne fra group 1 fint, men i fremtiden
+skal der trænes med filer og der er det vigtigt, at vi sikrer os 
+at det er den rigtige fil, så vi skal lave assertions med magic number.
+
+Log 01-05-2025:
+
+Har lige fået netværket til at virke. 
+Mangler at skrive docstrings for nogle funktioner og finpudset lidt.
+
+Done med del 2. Mangler at finpudse plots, så strukturen i dem er en del bedre, for det er de ikke lige nu.
+Se bogmærke om "placing colorbars". DONE
+
+Log 03-05-2025:
+
+Gemmer plot images extended ift. samme struktur med plot weights.
+Går tilbage til samme struktur som i 1.4, da det første plot ikke skal bruge colorbars
+
+def plot_images_extended(images: list[list[list[int]]], labels: list[int], prediction: list[int]=None):
+    """
+    Returns a plot of a set of images and their corresponding predictions as titles.
+    If prediction is not the same as the image's labels, then title turns red and also prints the right answer as the title.
+    
+    Parameters:
+        images: 3-dim list of integers
+        labels (list[int]): A list of corresponding labels to the images.
+        Optional:
+            predictions (list[int]): List of predicted pictures by the network.
+    
+    Returns:
+        A plot of subplots in a 1 x 5 grid, with the images in a readable colormap and predictions as their titles.
+    """
+    # Variables:
+    rows = 2
+    columns = 5
+
+    # Creating the figure
+    fig = plt.figure(figsize=(5.5,3.5), layout="constrained")
+    spec = fig.add_gridspec(ncols=columns, nrows=rows)
+
+    # Figure specs
+    fig.suptitle("Handwritten numbers\n with titles based on neural networks answer", weight = 'bold')
+
+    # Generating subplots
+    for row in range(rows):
+        for col in range(columns):
+            i = row * columns + col
+
+            ax = fig.add_subplot(spec[row,col])
+            ax.imshow(images[i], cmap = 'Greys')
+            ax.set_xticks([]) 
+            ax.set_yticks([]) 
+            # Messy part for determining the title
+            ax.set_title(labels[i])
+            if prediction:
+                if prediction[i] == labels[i]:
+                    ax.set_title(prediction[i])
+                else:
+                    ax.set_title(f'{prediction[i]}, correct {labels[i]}', 
+                                 color='red')  
+    plt.show()
+
+Log 04-05-2025:
+
+Det er lige gået op for mig at det netværk vi træner på er jo lavet på TensorFlow med ReLu osv.
+Hvilket vil sige at det ER allerede blevet trænet og det vi mangler at lave er at lave vores egne vægte m.m.
+For derefter at træne vores EGET netværk.

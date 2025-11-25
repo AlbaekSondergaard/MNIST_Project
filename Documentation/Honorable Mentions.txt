@@ -1,0 +1,30 @@
+Assertions:
+    - read labels:
+        assert magic_number == 2049, "Cannot proceed. Magic Number doesn't match 2049."
+
+    - read_images:
+        assert magic_number == 2051, "Cannot proceed. Magic Number doesn't match 2051."
+
+    - add:
+        assert len(U) == len(V), "Vectors must have same length."
+
+    - sub
+        assert len(U) == len(V), "Vectors must have same length."
+
+    - multiply:
+        assert len(V) == len(M), "Number of rows must be equal to number of columns."  
+
+    - mean_square_error:
+        assert len(U) == len(V), "Vectors must have same length."
+
+    - categorical:
+        assert label <= classes, "Label-nr. is greater than length of class vector."
+
+    - evaluate:
+        assert len(images) == len(labels), "Number of labels and images must be the same."
+
+    - update:
+        assert len(images) == len(labels), "Number of labels and images must be equal."
+
+    - learn:
+        assert len(images) == len(labels), "Number of labels and images must be equal."
