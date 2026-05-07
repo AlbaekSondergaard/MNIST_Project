@@ -2,6 +2,7 @@ import gzip
 import struct
 import json
 import numpy as np
+import MNIST_filehandler as fh
 import matplotlib.pyplot as plt
 from os.path import dirname, join
 

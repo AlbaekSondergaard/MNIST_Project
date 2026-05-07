@@ -2,6 +2,7 @@ import tkinter as tk
 from PIL import Image, ImageOps, ImageDraw
 import numpy as np
 from os.path import dirname, join
+
 import MNIST_Neural_Network_with_numpy as mnist
 
 # Current directory
