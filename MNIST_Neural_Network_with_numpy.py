@@ -413,6 +413,7 @@ def learn(images:list, labels: list, epochs: int, batch_size: int):
     # Saving the cost network
     file_cost = 'neural_network_numpy'
     linear_save(file_cost, best_network)
+    fh.move_file("networks", file_cost)
 
     cost_string = f'Network saved as {file_cost}'
     print(cost_string)
@@ -443,7 +444,9 @@ if __name__ == "__main__":
     learn(images, labels, epochs, batch_size)
 
     print('Evaluating trained network on test images...\n')
-    network_c = linear_load('neural_network_numpy')
+    
+    network_name = fh.get_network_name("neural_network_numpy")
+    network_c = linear_load(network_name)
     print('Evaluating Network:\n')
     cost_eval = evaluate(network_c, read_images(file_images), read_labels(file_labels))
     pred_c, cost_c, acc_c = cost_eval

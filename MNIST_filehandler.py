@@ -110,14 +110,22 @@ def linear_save(file_name: str, network: tuple):
     with open (FILE_OUT, 'w') as f_out: 
         f_out.write(f'[{A},{b}]')
 
-def move_file(new_file_path, file_name):
+def move_file(subfolder_name, file_name):
     current_dir = os.path.dirname(__file__)
-    current_dir = os.path.join(current_dir,file_name)
     
-    new_dir = os.path.join(current_dir,new_file_path)
-    new_dir = os.path.join(current_dir,file_name)
+    source = os.path.join(current_dir,file_name)
+    
+    dst_folder = os.path.join(current_dir,subfolder_name)
+    os.makedirs(dst_folder, exist_ok=True)
 
+    dst = os.path.join(dst_folder, file_name)
     try:
-        shutil.move(current_dir, new_dir)
-    except Exception:
-        print("Something went wrong in renaming the file.")
+        shutil.move(source, dst)
+    except Exception as e:
+        print(f"Something went wrong {e}")
+
+def get_network_name(network_name):
+    current_dir = os.path.dirname(__file__)
+    source = os.path.join(current_dir, "networks")
+    network = os.path.join(source, network_name)
+    return network
