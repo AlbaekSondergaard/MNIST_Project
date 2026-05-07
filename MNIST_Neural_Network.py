@@ -53,7 +53,50 @@ def plot_images(images: list, labels: list[int], prediction: list[int]=None):
     plt.savefig(file_path_picture)
     plt.show()
 
-############ GROUP 2 ############  
+def plot_weights(network: tuple): 
+    """
+    Given a network plot_weights plots the each column 
+    in the matrix A as a picture of the weights.
+    """
+
+    # Unpacks the network and weights:
+    A, _ = network
+
+    # Generating a 3-dim list containing the weights as 28 x 28 images. 
+    # Such that weight_images[imagenr.][row][column] = weight-value for one pixel
+    weight_images = [[linalg.transpose(A)[i][j:j+28] for j in range(0, 784, 28)] for i in range(len(linalg.transpose(A)))]
+
+    # Creating the figure:
+    fig = plt.figure(figsize=(5.5,3.5), layout="constrained")
+     
+    # Generating subplots
+    for i, weight_image in enumerate(weight_images):
+            ax = plt.subplot(2, 5, i + 1)
+            im = ax.imshow(weight_image, cmap = 'plasma')
+            ax.set_xticks([]) 
+            ax.set_yticks([]) 
+            ax.set_title(i)
+    
+    # Figure specifications
+    fig.suptitle("Linear classifier weights\n(columns of weight matrix A reshaped to image)")
+    fig.colorbar(im, 
+                 ax=fig.axes, 
+                 fraction=0.5,
+                 pad=0.02,
+                 shrink=0.8,
+                 ticks=[])
+    
+    # Save file location:
+    current_dir = dirname(__file__)
+    folder_path = join(current_dir,'animation_plots')
+
+    # Filename
+    file_path_picture = join(folder_path, 'weights.png')
+    
+    # Save Last frame
+    print(f'Saving the plot')
+    plt.savefig(file_path_picture)
+    plt.show()
 
 def image_to_vector(image: list) -> list[float]:
     """
@@ -109,53 +152,6 @@ def evaluate(network: tuple, images: list, labels: list[int]) -> tuple:
     cost = sum(MSEi) / len(images)
     accuracy = sum([predictions[i] == labels[i] for i in range(len(labels))]) / len(labels)
     return (predictions, cost, accuracy)
-
-def plot_weights(network: tuple): 
-    """
-    Given a network plot_weights plots the each column 
-    in the matrix A as a picture of the weights.
-    """
-
-    # Unpacks the network and weights:
-    A, _ = network
-
-    # Generating a 3-dim list containing the weights as 28 x 28 images. 
-    # Such that weight_images[imagenr.][row][column] = weight-value for one pixel
-    weight_images = [[linalg.transpose(A)[i][j:j+28] for j in range(0, 784, 28)] for i in range(len(linalg.transpose(A)))]
-
-    # Creating the figure:
-    fig = plt.figure(figsize=(5.5,3.5), layout="constrained")
-     
-    # Generating subplots
-    for i, weight_image in enumerate(weight_images):
-            ax = plt.subplot(2, 5, i + 1)
-            im = ax.imshow(weight_image, cmap = 'plasma')
-            ax.set_xticks([]) 
-            ax.set_yticks([]) 
-            ax.set_title(i)
-    
-    # Figure specifications
-    fig.suptitle("Linear classifier weights\n(columns of weight matrix A reshaped to image)")
-    fig.colorbar(im, 
-                 ax=fig.axes, 
-                 fraction=0.5,
-                 pad=0.02,
-                 shrink=0.8,
-                 ticks=[])
-    
-    # Save file location:
-    current_dir = dirname(__file__)
-    folder_path = join(current_dir,'animation_plots')
-
-    # Filename
-    file_path_picture = join(folder_path, 'weights.png')
-    
-    # Save Last frame
-    print(f'Saving the plot')
-    plt.savefig(file_path_picture)
-    plt.show()
- 
-############ GROUP 3 ############
 
 def create_batches(values: list[float], batch_size:int) -> list[list[float]]:
     """Given a list, batches then converts the list into a 2-dim list, where each nested list has len=batch_size."""

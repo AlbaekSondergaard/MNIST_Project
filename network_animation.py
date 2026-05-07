@@ -389,7 +389,7 @@ def animate_network(data:dict, epochs, batch_size):
     
     # Save file location:
     current_dir = dirname(__file__)
-    folder_path = join(current_dir, 'animation_plots')
+    folder_path = join(current_dir, 'animation')
 
     # Filenames
     file_path_video = join(folder_path,'training_network.mp4')
